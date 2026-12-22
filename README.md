@@ -41,9 +41,7 @@ to keep them out of training data.
 
 ## Leaderboard (top 15 of 23, 22 December 2026)
 
-Points per problem run from 0 to 100, with level lines at 20 (matches the published record), 50 (beats it) and 100
-(reaches the goal set in advance; see [Scoring](#scoring-and-leaderboard-points)). They are averaged over a model's
-runs, never taking the best run, and then over the 50 Full or 20 Lite problems.
+Average points per problem, 0 to 100: 20 matches the published record, 50 beats it ([scoring](#scoring-and-leaderboard-points)).
 
 | # | Model | Agent program (reasoning setting) | Full 50 | Lite 20 | Runs per problem |
 |---:|---|---|---:|---:|---:|
@@ -63,10 +61,9 @@ runs, never taking the best run, and then over the 50 Full or 20 Lite problems.
 | 14 | Kimi K3.1 Pro | Claude Code (max) | 27.1 | 33.9 | 1 |
 | 15 | MiniMax M4 | Claude Code (max) | 26.6 | 33.3 | 1 |
 
-*Claude Opus 5.6: In 14 of 50 runs, Claude Code switched to Claude Opus 5.5 after a safety refusal. The scores describe Claude Code with Opus 5.6 selected. Built-in web-fetch subagents use Claude Haiku 5.5.*
+*Claude Opus 5.6: 14 of 50 problems fell back to Claude Opus 5.5.*
 
-Full table with all 23 models, costs, per-field scores, 95% ranges and links to the gated run logs:
-**https://openrsi.foundation/openrsi-physics/#leaderboard**. Across the 1,350 runs, GPT-6.3 Astra beat the published result on 31 problems (+10 reproductions) and reached L4 on 12 (+9 reproductions). Of the 41 problems eligible for record-improvement counts, 29 had no qualifying L4 run.
+Full table: **https://openrsi.foundation/openrsi-physics/#leaderboard**
 
 ## Quick start
 
