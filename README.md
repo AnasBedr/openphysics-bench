@@ -20,7 +20,7 @@ assistant against the best published result.</p>
 
 <p align="center">
   <img alt="50 problems" src="https://img.shields.io/badge/problems-50_(Lite_20)-1b4b8f">
-  <img alt="23 models, 1,350 runs" src="https://img.shields.io/badge/leaderboard-23_models,_1350_runs-1b4b8f">
+  <img alt="24 models, 1,400 runs" src="https://img.shields.io/badge/leaderboard-24_models,_1400_runs-1b4b8f">
   <img alt="Harbor tasks" src="https://img.shields.io/badge/format-Harbor_tasks-555">
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/code-Apache--2.0-555"></a>
 </p>
@@ -39,7 +39,7 @@ files, checkers, check data, oracle solutions, answer keys) are not in this repo
 Hugging Face dataset [OpenPhysics-Bench/openphysics-bench](https://huggingface.co/datasets/OpenPhysics-Bench/openphysics-bench),
 to keep them out of training data.
 
-## Leaderboard (top 15 of 23, 22 December 2026)
+## Leaderboard (top 16 of 24, 23 December 2026)
 
 Average points per problem, 0 to 100: 20 matches the published record, 50 beats it ([scoring](#scoring-and-leaderboard-points)).
 
@@ -58,8 +58,9 @@ Average points per problem, 0 to 100: 20 matches the published record, 50 beats 
 | 11 | Sonnet 5.5 | Claude Code (max) | 37.0 | 45.3 | 1 |
 | 12 | Gemini 4 Carbon | Antigravity CLI (high) | 35.2 | 49.6 | 1 |
 | 13 | Gemini 4 Hydrogen | Antigravity CLI (xhigh) | 31.8 | 41.5 | 1 |
-| 14 | Kimi K3.1 Pro | Claude Code (max) | 27.1 | 33.9 | 1 |
-| 15 | MiniMax M4 | Claude Code (max) | 26.6 | 33.3 | 1 |
+| 14 | DeepSeek V4.1 Flash (1214) | Codex CLI (max) | 28.5 | 37.9 | 1 |
+| 15 | Kimi K3.1 Pro | Claude Code (max) | 27.1 | 33.9 | 1 |
+| 16 | MiniMax M4 | Claude Code (max) | 26.6 | 33.3 | 1 |
 
 *Claude Opus 5.6: 14 of 50 problems fell back to Claude Opus 5.5.*
 
