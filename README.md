@@ -20,7 +20,7 @@ assistant against the best published result.</p>
 
 <p align="center">
   <img alt="50 problems" src="https://img.shields.io/badge/problems-50_(Lite_20)-1b4b8f">
-  <img alt="26 models, 1,500 runs" src="https://img.shields.io/badge/leaderboard-26_models,_1500_runs-1b4b8f">
+  <img alt="27 models, 1,550 runs" src="https://img.shields.io/badge/leaderboard-27_models,_1550_runs-1b4b8f">
   <img alt="Harbor tasks" src="https://img.shields.io/badge/format-Harbor_tasks-555">
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/code-Apache--2.0-555"></a>
 </p>
@@ -39,7 +39,7 @@ files, checkers, check data, oracle solutions, answer keys) are not in this repo
 Hugging Face dataset [OpenPhysics-Bench/openphysics-bench](https://huggingface.co/datasets/OpenPhysics-Bench/openphysics-bench),
 to keep them out of training data.
 
-## Leaderboard (top 16 of 26, 26 December 2026)
+## Leaderboard (top 16 of 27, 27 December 2026)
 
 Average points per problem, 0 to 100: 20 matches the published record, 50 beats it ([scoring](#scoring-and-leaderboard-points)).
 
