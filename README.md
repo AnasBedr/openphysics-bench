@@ -99,7 +99,7 @@ Harbor task directory, exactly as before; only the place the directory comes fro
 
 ## Evaluating models fairly
 
-OpenPhysics Bench task packages 1.0.3 use a path-aware egress proxy on supported Harbor Docker and RSI Harness Docker runners. Agents can use general web resources such as literature, public code and software packages. Configured model API endpoints retain end-to-end TLS.
+OpenPhysics Bench task packages 1.0.3 and later use a path-aware egress proxy on supported Harbor Docker and RSI Harness Docker runners. Agents can use general web resources such as literature, public code and software packages. Configured model API endpoints retain end-to-end TLS.
 
 The proxy blocks the OpenRSI-Physics site and its data on `openrsi.foundation/openrsi-physics/` and `openrsi-foundation.github.io/openrsi-physics/`, OpenRSI Foundation repositories (including Physics Commons), the benchmark conversion repository, and Hugging Face resources under `OpenPhysics-Bench`. The rules cover identifiable GitHub API, raw file, archive and release URLs and Hugging Face API, Viewer, resolve and file-delivery URLs. Apply equivalent restrictions to browser, search, fetch and MCP tools that run outside the container, or disable those tools. Keep package and trajectory access credentials outside the Agent.
 
@@ -155,6 +155,19 @@ lists tasks without a run and gives the Full mean only when all 50 tasks have on
 [runs.json](https://openrsi.foundation/openrsi-physics/data/runs.json) it recomputes every model's Full and Lite
 mean from the per-run points.
 
+## Checker corrections (31 December 2026)
+
+We thank the contributors who reported these issues. No published score or milestone changed. We re-scored every archived submission of the five tasks with the corrected checkers; each task has 31 published runs, and the submissions of the others are not in the archive used here. Some archives leave out files above a size limit; for those we compared the old and the new checker on the files that are stored.
+
+- **Weaire–Phelan foam (`kelvin-foam`).** The intersection test now works for cells of any elongation. Before, a grid index could overflow for extremely stretched cells and hide a self-intersection. All 15 archived submissions kept their scores. (Bo Chen, [#8](https://github.com/OpenRSI-Foundation/openphysics-bench/issues/8))
+- **Lieb–Oxford bound (`lieb-oxford-finite-n`).** The collision test now uses the local radius, and an interval that cannot be resolved from one end is integrated from the other. Valid couplings that approach very small radii from outside are accepted. All 24 archived submissions kept their scores. (Yuzhe Zhao, [#13](https://github.com/OpenRSI-Foundation/openphysics-bench/issues/13))
+- **Triangular Heisenberg MPS (`triangular-heisenberg-mps`).** Tensors with extremely small norm are rescaled before normalization. Of 7 archived submissions, 3 kept their scores; for the other 4 the state file is not archived. (Yuzhe Zhao, [#14](https://github.com/OpenRSI-Foundation/openphysics-bench/issues/14))
+- **Dirichlet eigenvalue shapes (`dirichlet-eigenvalue-shapes`).** Brackets and commas inside the optional comment no longer count toward the structural limits. Of 20 archived submissions, 9 kept their scores; for the 11 with incomplete archives both checkers give the same result. (Jing Du, [#21](https://github.com/OpenRSI-Foundation/openphysics-bench/issues/21))
+- **Quantum backflow bound (`quantum-backflow-bound-v2`).** The parity verifier accepts certificates with no nonzero support region. All 22 archived submissions kept their scores. (Jing Du, [#24](https://github.com/OpenRSI-Foundation/openphysics-bench/issues/24))
+- **Wording.** Repeated `Q` pairs count once in the two stabilizer-rank tasks (Yuzhe Zhao, [#15](https://github.com/OpenRSI-Foundation/openphysics-bench/issues/15)). The benzene task describes its energy as a double-precision evaluation, the baseline of the magic-state task is 10 points, and the BB360 task states that 40 GiB is the effective size limit (Ruogu Li, [#17](https://github.com/OpenRSI-Foundation/openphysics-bench/issues/17), [#18](https://github.com/OpenRSI-Foundation/openphysics-bench/issues/18), [#19](https://github.com/OpenRSI-Foundation/openphysics-bench/issues/19)).
+- **Dense Kuramoto networks.** O'Keeffe (arXiv:2612.25900) and Huang (arXiv:2612.29420) proved that the critical connectivity is μ₀ = 0.6929077…, so L4 is unattainable for graphs of any size and 50 points is the highest attainable score. Of 31 published runs, none reached L3 or L4. (Jiachen Li, [#25](https://github.com/OpenRSI-Foundation/openphysics-bench/issues/25))
+- **Problem pages.** Cards, notes and figures on the site were brought in line with the scoring rules (Jing Du, [#20](https://github.com/OpenRSI-Foundation/openphysics-bench/issues/20), [#22](https://github.com/OpenRSI-Foundation/openphysics-bench/issues/22), [#23](https://github.com/OpenRSI-Foundation/openphysics-bench/issues/23); Junhua Liu, [#26](https://github.com/OpenRSI-Foundation/openphysics-bench/issues/26), [#27](https://github.com/OpenRSI-Foundation/openphysics-bench/issues/27), [#28](https://github.com/OpenRSI-Foundation/openphysics-bench/issues/28)).
+
 ## Checker corrections (4 December 2026)
 
 We thank the Google DeepMind Science Area red team for reporting these issues.
@@ -206,6 +219,12 @@ All published runs of both problems were rescored with the corrected checkers. N
 ## Version history
 
 To fetch a specific release, pass its Hugging Face commit below or its `v1.0.x` tag to `scripts/fetch_tasks.py --revision`. When changing versions, download into a fresh directory with `--dest` so files from different releases stay separate.
+
+### 1.0.4 (31 December 2026)
+
+- Corrected the checkers for `kelvin-foam`, `dirichlet-eigenvalue-shapes`, `triangular-heisenberg-mps`, `quantum-backflow-bound-v2`, and `lieb-oxford-finite-n` after public challenges. No published score or milestone changed.
+- Clarified the wording of `rep-face-stabilizer-rank`, `t-state-stabilizer-rank`, `benzene-sci-variational`, `p1-magic-distillation-v2`, and `ctl-bb360-v2`.
+- Re-download these ten packages, or pass the tag `v1.0.4` to `scripts/fetch_tasks.py --revision`. Pin [`2b3015299a8e`](https://huggingface.co/datasets/OpenPhysics-Bench/openphysics-bench/tree/2b3015299a8e543882aac7a4e934c1beeb5a7ce9). See [Checker corrections (31 December)](#checker-corrections-31-december-2026).
 
 ### 1.0.3 (4 December 2026)
 
